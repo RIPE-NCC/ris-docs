@@ -6,7 +6,7 @@ permalink: /ris-whois
 
 ## WHOIS service
 
-RISwhois provides a WHOIS service based on the real-world routing data observed by our network of remote route collectors (RRCs). It allows you to query for routes by IP address, prefix, or ASN, returning information about where the route was seen, when it was last updated, and how many RIS peers can see it. As is customary for WHOIS, the output is returned in RPSL format.
+RISwhois provides a WHOIS service based on the real-world routing data observed by our network of remote route collectors (RRCs). It allows you to query for routes by IP address, prefix, or ASN, returning information about where the route was seen, when it was last updated, and how many RIS peers can see it. Data is updated hourly. As is customary for WHOIS, the output is returned in RPSL format.
 
 The service is accessible on *riswhois.ripe.net*, port 43. You can send queries over the command line using a tool like `netcat` or `whois`, e.g.
 
@@ -30,9 +30,9 @@ num-rispeers: 352
 source:       RISWHOIS
 ```
 
-The exact type of lookup can be customized using query flags (-L, -l, -M, -m, -x, etc). Information about the flags and query syntax is available by querying `-H` to get the RISwhois help text, also included below. Note that some flags may not be supported by your whois client and will require special syntax to pass, e.g. `whois -h riswhois.ripe.net -- "-R 193.0.0.1"`.
+The exact type of lookup can be customized using query flags (-L, -l, -M, -m, -x, etc). Information about the flags and query syntax is available by querying `-H` to get the RISwhois help text, also included below. Note that some flags may not be supported by your whois client and will require special syntax to pass, e.g. `whois -h riswhois.ripe.net -- "-R 193.0.0.1"` - in some cases, it can be easier to simply use `netcat`.
 
-Additionally, some `traceroute` command line tools have an option to do IP to ASN resolution using a WHOIS service, often using the `-A` flag. For instance, you may be able to use `traceroute -A riswhois.ripe.net www.ripe.net` and get inline ASN information for each hop.
+Additionally, some `traceroute` command line tools have an option to do IP to ASN resolution using a WHOIS service, often using the `-A` flag. MacOS and BSD traceroute generally support taking the service as an argument, e.g. `traceroute -A riswhois.ripe.net www.ripe.net`. Some Linux traceroute tools support setting an `RA_SERVER` environment variable, e.g. `RA_SERVER=riswhois.ripe.net traceroute -A www.ripe.net`. Given the variety of traceroute tools out there, your mileage may vary.
 
 ## RISwhois dumps
 
